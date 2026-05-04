@@ -3,6 +3,7 @@
 Network-dependent functions (fetch_*) are smoke-tested in scripts/day1_fetch.py.
 """
 from __future__ import annotations
+
 import pandas as pd
 
 from vix_ts_cross_section_equity.universe import (

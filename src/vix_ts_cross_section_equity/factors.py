@@ -1,12 +1,13 @@
 """Fama-French 5 factors + Momentum (Ken French data library)."""
 from __future__ import annotations
+
 import io
 import zipfile
 from pathlib import Path
+
 import pandas as pd
 
 from .vix_ts_fetch import _http_get
-
 
 KEN_URLS = {
     "FF5_daily": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_daily_CSV.zip",

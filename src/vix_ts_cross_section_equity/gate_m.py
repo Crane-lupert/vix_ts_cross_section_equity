@@ -7,7 +7,7 @@ Net Sharpe = Sharpe(strategy) − cost_penalty / annualised_vol.
 PASS: net Sharpe ≥ 0.
 """
 from __future__ import annotations
-import numpy as np
+
 import pandas as pd
 
 from .layer_d import _annualised_sharpe

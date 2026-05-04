@@ -9,6 +9,7 @@ Reads outcome from Day 12 mid-checkpoint manifest, generates one of:
 Plus a minimal dashboard scaffold (dashboard/app.py) when LOCKED.
 """
 from __future__ import annotations
+
 import json
 import sys
 import time

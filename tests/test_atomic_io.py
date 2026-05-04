@@ -1,9 +1,10 @@
 """Tests for atomic_io."""
 from __future__ import annotations
+
 import json
 from pathlib import Path
 
-from vix_ts_cross_section_equity.atomic_io import atomic_write_json, atomic_write_bytes, sha256_of_file
+from vix_ts_cross_section_equity.atomic_io import atomic_write_bytes, atomic_write_json, sha256_of_file
 
 
 def test_atomic_write_json_roundtrip(tmp_path: Path) -> None:

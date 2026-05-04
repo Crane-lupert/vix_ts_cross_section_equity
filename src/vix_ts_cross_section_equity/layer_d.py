@@ -16,7 +16,9 @@ Strict baseline (CLAUDE.md §2.7):
 Phase 1 trigger #3: Δ Sharpe ≥ 0.30 with both baselines.
 """
 from __future__ import annotations
+
 from typing import Optional
+
 import numpy as np
 import pandas as pd
 
@@ -136,7 +138,7 @@ def regress_residualize(
         how="left",
     )
     out = []
-    for permno, g in p.groupby("permno"):
+    for _permno, g in p.groupby("permno"):
         gg = g.dropna(subset=[return_col] + factor_cols).copy()
         if len(gg) < len(factor_cols) + 5:
             gg[out_col] = gg[return_col]  # not enough data to regress

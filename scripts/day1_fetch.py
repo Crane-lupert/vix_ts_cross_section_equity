@@ -8,6 +8,7 @@ Outputs (gitignored):
 - data/manifest_day1.json (atomic)
 """
 from __future__ import annotations
+
 import sys
 import time
 from pathlib import Path
@@ -18,7 +19,6 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
 from vix_ts_cross_section_equity.atomic_io import atomic_write_json, sha256_of_file  # noqa: E402
-from vix_ts_cross_section_equity.vix_ts_fetch import fetch_fred_vix  # noqa: E402
 from vix_ts_cross_section_equity.universe import (  # noqa: E402
     attach_gics_sector,
     build_dynamic_r3000,
@@ -28,8 +28,10 @@ from vix_ts_cross_section_equity.universe import (  # noqa: E402
     fetch_universe_marketcap_monthly,
     save_universe_parquet,
 )
-from vix_ts_cross_section_equity.vix_ts_fetch import save_vix_parquet  # noqa: E402
-
+from vix_ts_cross_section_equity.vix_ts_fetch import (  # noqa: E402
+    fetch_fred_vix,
+    save_vix_parquet,
+)
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "data" / "raw"

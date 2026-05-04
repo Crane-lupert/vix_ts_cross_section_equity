@@ -7,9 +7,11 @@ Computes:
   - residualized FF5+Mom for both
 """
 from __future__ import annotations
+
 import sys
 import time
 from pathlib import Path
+
 import pandas as pd
 
 _SRC = str(Path(__file__).resolve().parent.parent / "src")

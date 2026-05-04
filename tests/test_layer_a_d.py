@@ -1,5 +1,6 @@
 """Tests for layer_a and layer_d core math (no network, no WRDS)."""
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 

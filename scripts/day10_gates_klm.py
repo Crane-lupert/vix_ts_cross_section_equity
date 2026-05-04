@@ -6,9 +6,11 @@ Loads Day 3 CAR panel + Day 8 PnL, runs:
   - Gate M: net-of-cost (Sharpe ≥ 0)
 """
 from __future__ import annotations
+
 import sys
 import time
 from pathlib import Path
+
 import pandas as pd
 
 _SRC = str(Path(__file__).resolve().parent.parent / "src")

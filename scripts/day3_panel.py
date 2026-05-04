@@ -10,9 +10,11 @@ Steps:
 7. Save panel + manifest
 """
 from __future__ import annotations
+
 import sys
 import time
 from pathlib import Path
+
 import pandas as pd
 
 _SRC = str(Path(__file__).resolve().parent.parent / "src")
@@ -27,6 +29,7 @@ from vix_ts_cross_section_equity.sector_panel import (  # noqa: E402
     fetch_crsp_dsf_panel,
     per_cell_n_audit,
 )
+
 build_forward_car = build_forward_car_fast  # use vectorized fast path
 
 REPO = Path(__file__).resolve().parent.parent

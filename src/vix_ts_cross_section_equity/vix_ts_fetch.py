@@ -4,6 +4,7 @@ Uses stdlib urllib (FRED blocks some `requests` UAs). Browser-like UA helps
 both FRED and Cboe CSV endpoints.
 """
 from __future__ import annotations
+
 import http.client
 import io
 import socket
@@ -11,8 +12,8 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-import pandas as pd
 
+import pandas as pd
 
 FRED_URLS = {
     "VIX": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
@@ -71,7 +72,7 @@ def _http_get(url: str, timeout: int = 60, retries: int = 5, backoff: float = 2.
         raise RuntimeError(
             f"HTTP fetch failed for {url} after {retries} urllib retries + curl fallback: "
             f"urllib_err={last_err} curl_err={e}"
-        )
+        ) from e
 
 
 def _fetch_fred_one(name: str, url: str) -> pd.Series:

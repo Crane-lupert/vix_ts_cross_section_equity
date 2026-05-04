@@ -7,6 +7,7 @@ Sharpe ratio decay (Sharpe@shift_max / Sharpe@shift_1) ≥ 0.5 → PASS.
 Decay < 0.5 → lookahead bias detected → honest shift(forward_horizon+1) re-fit.
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 

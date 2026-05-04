@@ -5,6 +5,7 @@ Layer D Sharpe in each. Sub-period ratio (Sharpe_smaller / Sharpe_larger) ≥ 0.
 required (informed_flow_crypto_perp Pitfall 1).
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 

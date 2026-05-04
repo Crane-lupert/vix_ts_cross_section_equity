@@ -13,8 +13,9 @@ The 'event-window leak' guard: CAR window starts at t+1 (not t) to ensure no
 contemporaneous bias.
 """
 from __future__ import annotations
+
 import sys
-from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -119,7 +120,6 @@ def build_forward_car_fast(
         members_by_me[pd.Timestamp(d)] = grp[["permno", "gsector", "gics_sector_name"]].values
 
     rows = []
-    max_h = max(horizons)
     for ev_t in event_dates:
         ev_ts = pd.Timestamp(ev_t)
         i_me = np.searchsorted(me_dates_arr, ev_ts.value, side="right") - 1
@@ -231,12 +231,10 @@ def build_forward_car(
             except KeyError:
                 row["gsector"] = np.nan
                 row["gics_sector_name"] = None
-            valid = True
             for h in horizons:
                 i_end = i_start + h
                 if i_end > len(g):
                     row[f"CAR_{h}d"] = np.nan
-                    valid = False
                     continue
                 row[f"CAR_{h}d"] = float(g.iloc[i_start:i_end]["abn_ret"].sum())
             rows.append(row)

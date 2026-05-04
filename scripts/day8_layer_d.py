@@ -6,16 +6,18 @@ Compares strategy Sharpe vs FF5+Mom-residualized strategy Sharpe (Δ Sharpe).
 Phase 1 trigger #3: Δ Sharpe ≥ 0.30.
 """
 from __future__ import annotations
+
 import sys
 import time
 from pathlib import Path
+
 import pandas as pd
 
 _SRC = str(Path(__file__).resolve().parent.parent / "src")
 if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 
-from vix_ts_cross_section_equity.atomic_io import atomic_write_json, sha256_of_file  # noqa: E402
+from vix_ts_cross_section_equity.atomic_io import atomic_write_json  # noqa: E402
 from vix_ts_cross_section_equity.layer_d import layer_d_test  # noqa: E402
 from vix_ts_cross_section_equity.sector_panel import attach_market_adj_returns  # noqa: E402
 

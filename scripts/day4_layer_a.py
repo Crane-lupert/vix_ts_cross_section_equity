@@ -5,9 +5,11 @@ Loads CAR panel from Day 3, computes Welch one-sample t-tests per
 and reports # PASS cells (Phase 1 trigger #2 ≥ 5).
 """
 from __future__ import annotations
+
 import sys
 import time
 from pathlib import Path
+
 import pandas as pd
 
 _SRC = str(Path(__file__).resolve().parent.parent / "src")

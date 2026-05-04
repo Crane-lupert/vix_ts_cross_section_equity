@@ -4,6 +4,7 @@ Aggregates Day 4 (Layer A) + Day 8 (Layer D) + Day 10 (Gates K/L/M) into
 an outcome decision: LAYER A LOCKED / FROZEN-TWO-LAYER / ABANDONED.
 """
 from __future__ import annotations
+
 import json
 import sys
 import time

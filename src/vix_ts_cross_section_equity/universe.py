@@ -6,8 +6,10 @@ Strategy (replaces CLAUDE.md spec §3 legacy `comp.security × comp.company`):
 3. GVKEY → `company.gsector` (GICS 11 sector)
 """
 from __future__ import annotations
-from pathlib import Path
+
 import sys
+from pathlib import Path
+
 import pandas as pd
 
 # wrds_courier_client lives in the courier sister-repo
@@ -15,8 +17,7 @@ _COURIER_SRC = "e:/wrds-data-courier/src"
 if _COURIER_SRC not in sys.path:
     sys.path.insert(0, _COURIER_SRC)
 
-from wrds_courier_client import open_db, query  # noqa: E402  (after sys.path patch)
-
+from wrds_courier_client import query  # noqa: E402  (after sys.path patch)
 
 # GICS 2-digit sector code → 11-sector label (post-2018 update incl. Real Estate=60, Comm Svcs=50)
 GICS_SECTOR_NAME = {

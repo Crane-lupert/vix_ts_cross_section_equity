@@ -1,5 +1,6 @@
 """Lightweight tests for factors and sector_panel (no network/WRDS)."""
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 

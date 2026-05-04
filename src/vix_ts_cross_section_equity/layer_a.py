@@ -4,10 +4,10 @@ Bonferroni-K = 11 sectors × 2 signs × 3 horizons = 66.
 Critical |t| at α=0.05 two-sided after Bonferroni: t_crit ≈ 3.04 (large-df).
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 from scipy import stats
-
 
 HORIZON_COLS = ("CAR_1d", "CAR_5d", "CAR_21d")
 

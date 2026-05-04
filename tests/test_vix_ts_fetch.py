@@ -3,6 +3,7 @@
 Real network fetch is exercised via scripts/day1_fetch.py.
 """
 from __future__ import annotations
+
 from unittest.mock import patch
 
 import pandas as pd

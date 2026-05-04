@@ -1,5 +1,6 @@
 """Atomic JSON write + sha256 + manifest helpers (no external deps)."""
 from __future__ import annotations
+
 import hashlib
 import json
 import os

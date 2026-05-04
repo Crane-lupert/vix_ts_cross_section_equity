@@ -1,5 +1,6 @@
 """Tests for gate_l, gate_k, gate_m core math (pure)."""
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
 

@@ -135,9 +135,9 @@ window introduces selection-on-outcome — addressed by Gate L below.
 
 Pattern: **defensive-vs-cyclical rotation**.
 
-### 3.3 Layer D — in-sample 1.18 / honest 0.17
+### 3.3 Layer D — in-sample 1.18 (lookahead) / honest 0.154
 
-- **In-sample (5d)**: Sharpe 4.405; resid FF5+Mom 3.222; **Δ = 1.18**
+- **In-sample (5d, shift=0, lookahead-contaminated)**: Sharpe 4.405; resid FF5+Mom 3.222; **Δ = 1.183**
 - **In-sample (21d)**: Sharpe 1.683; resid 0.944; **Δ = 0.74**
 - **Gate L shift sweep** (5d horizon):
 
@@ -146,8 +146,16 @@ Pattern: **defensive-vs-cyclical rotation**.
 | Sharpe | 3.67 | 3.85 | 3.39 | 1.49 | 1.09 | 0.67 | -0.79 | -0.88 | -0.40 | -0.45 |
 
 Decay ratio = -0.12 ⇒ **Gate L FAIL**. Sign flips at shift=7.
-Honest shift = horizon+1 = 6: Sharpe = 0.67 (gross). After residualization
-expected ≈ 0.45 → Δ Sharpe ≈ 0.15-0.20 < 0.30 threshold.
+
+**Honest-shift Day 11 measurement** (shift = horizon+1 = 6, full FF5+Mom residualization):
+
+| | shift=0 (contaminated) | shift=6 (honest) | inflation |
+|---|---:|---:|---:|
+| Sharpe gross | 4.405 | **0.668** | 6.6× |
+| Sharpe resid FF5+Mom | 3.222 | **0.514** | 6.3× |
+| **Δ Sharpe** | +1.183 | **+0.154** | +1.03 units |
+
+Lookahead inflation = +1.03 Sharpe units (~7× over honest). **Honest Δ = 0.154 < 0.30** ⇒ Phase 1 trigger #3 honest-FAIL.
 
 ### 3.4 Gate K — sub-period
 
@@ -170,10 +178,11 @@ Ratio 0.488 < 0.5 (FAIL marginal); sign agreement TRUE.
 **6th frozen-two-layer instance** in the discovery-form 12-instance portfolio
 (post β2 / F1 / X1 / X2 / informed_flow + V1):
 
-- Layer A (mechanism) ✅ PASS — defensive rotation cleanly identified
-- Layer D (tradability) ❌ FAIL — Gate L lookahead detected
-- Gate K marginal FAIL (0.488)
-- Gate M PASS but moot (Gate L invalidates the gross Sharpe)
+- Layer A (mechanism) ✅ PASS — defensive rotation cleanly identified, 32/66
+- Layer D (tradability) ❌ honest FAIL — Δ Sharpe 0.154 < 0.30 (Day 11 measurement)
+- Gate L (lookahead) ❌ FAIL — decay -0.12, lookahead inflation +1.03 Sharpe
+- Gate K (sub-period) ❌ FAIL marginal — ratio 0.488 (sign agreement TRUE)
+- Gate M (cost) ✅ PASS — but moot since Layer D's gross Sharpe was contaminated
 
 ### 4.2 6번째 frozen escape lever applied
 

@@ -22,9 +22,20 @@ top/bottom-K for the same forward window (t+1, t+h). The ranking step uses
 information from days t..t+h to choose positions held during t..t+h — selecting
 on outcome.
 
-When `shift = forward_horizon + 1` (i.e., honest entry at t+6 for h=5), Gate L
-shows Sharpe ≈ 0.67 — likely below 0.30 Δ Sharpe threshold after FF5+Mom
-residualization.
+### Honest-shift Day 11 confirmation (data/manifest_day11_honest_shift.json)
+
+We re-ran Layer D with `shift = forward_horizon + 1 = 6` days (per CLAUDE.md
+rule #9 fallback) AND full FF5+Mom residualization at both shifts:
+
+| | shift=0 (lookahead) | shift=6 (honest) | inflation |
+|---|---:|---:|---:|
+| Sharpe gross | 4.405 | **0.668** | 6.6× |
+| Sharpe resid FF5+Mom | 3.222 | **0.514** | 6.3× |
+| **Δ Sharpe** | +1.183 | **+0.154** | +1.03 units |
+| Phase 1 trigger #3 (≥ 0.30) | PASS (illusory) | **FAIL** | — |
+
+**Lookahead inflation = 1.03 Sharpe units (~7× over honest).** Honest
+Δ = 0.154 < 0.30 mechanism-binding threshold ⇒ Phase 1 #3 honest-FAIL.
 
 Recovery path (deferred to V2 / next overnight):
 1. Use *trailing-event-history* mean CAR per (sector × sign × horizon) for

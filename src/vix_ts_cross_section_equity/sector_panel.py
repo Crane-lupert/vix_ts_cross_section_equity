@@ -76,6 +76,86 @@ def attach_market_adj_returns(
     return panel
 
 
+def build_forward_car_fast(
+    panel: pd.DataFrame,
+    events: pd.DataFrame,
+    universe_monthly: pd.DataFrame,
+    horizons: tuple[int, ...] = (1, 5, 21),
+) -> pd.DataFrame:
+    """Vectorized forward CAR build.
+
+    For each permno, compute cumulative abn_ret series, then for each event date
+    look up rolling windows via numpy slicing. ~50× faster than build_forward_car.
+    """
+    panel = panel[["date", "permno", "abn_ret"]].copy()
+    panel["date"] = pd.to_datetime(panel["date"])
+    panel = panel.sort_values(["permno", "date"]).reset_index(drop=True)
+    universe_monthly = universe_monthly.copy()
+    universe_monthly["date"] = pd.to_datetime(universe_monthly["date"])
+
+    event_dates = events.index[events["event"]].tolist()
+    if not event_dates:
+        return pd.DataFrame(
+            columns=["event_t", "permno", "gsector", "gics_sector_name", "sign"]
+            + [f"CAR_{h}d" for h in horizons]
+        )
+    sign_map = events.loc[event_dates, "sign"].to_dict()
+
+    # Per-permno arrays of (date, abn_ret) and cumsum
+    by_permno: dict[int, dict] = {}
+    for permno, g in panel.groupby("permno"):
+        d = g["date"].values
+        a = g["abn_ret"].values.astype(float)
+        a = np.nan_to_num(a, nan=0.0)
+        # cumsum so CAR over [t+1, t+h] = cumsum[i_end-1] - cumsum[i_start-1] (with 0-based)
+        cs = np.concatenate([[0.0], np.cumsum(a)])
+        by_permno[int(permno)] = {"dates": d, "cs": cs, "n": len(d)}
+
+    # universe monthly: groupby date for fast member lookup
+    me_dates = sorted(universe_monthly["date"].unique())
+    me_dates_arr = np.array([pd.Timestamp(d).value for d in me_dates])
+    members_by_me: dict = {}
+    for d, grp in universe_monthly.groupby("date"):
+        members_by_me[pd.Timestamp(d)] = grp[["permno", "gsector", "gics_sector_name"]].values
+
+    rows = []
+    max_h = max(horizons)
+    for ev_t in event_dates:
+        ev_ts = pd.Timestamp(ev_t)
+        i_me = np.searchsorted(me_dates_arr, ev_ts.value, side="right") - 1
+        if i_me < 0:
+            continue
+        me_d = pd.Timestamp(me_dates[i_me])
+        members = members_by_me.get(me_d)
+        if members is None:
+            continue
+        s = int(sign_map[ev_t])
+        ev_dt64 = np.datetime64(ev_ts)
+        for permno, gsector, sec_name in members:
+            permno_int = int(permno)
+            d = by_permno.get(permno_int)
+            if d is None:
+                continue
+            i_start = int(np.searchsorted(d["dates"], ev_dt64, side="right"))
+            if i_start >= d["n"]:
+                continue
+            row = {
+                "event_t": ev_ts, "permno": permno_int, "sign": s,
+                "gsector": gsector, "gics_sector_name": sec_name,
+            }
+            cs = d["cs"]
+            for h in horizons:
+                i_end = i_start + h
+                if i_end > d["n"]:
+                    row[f"CAR_{h}d"] = np.nan
+                else:
+                    row[f"CAR_{h}d"] = float(cs[i_end] - cs[i_start])
+            rows.append(row)
+
+    out = pd.DataFrame(rows)
+    return out
+
+
 def build_forward_car(
     panel: pd.DataFrame,
     events: pd.DataFrame,

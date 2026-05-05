@@ -90,25 +90,87 @@ sector × sign at fixed forward window).
 **3.5-of-4** — with the same-spec extension (market_beta_to_VIX residualization)
 this would push to 4-of-4. Recovery is mechanical (additional regression).
 
-## 5. Recovery roadmap (V2 — not in V1 14d cap)
+## 5. V2 recovery — exhaustive academic measurement (Day 13-15, 2026-05-05)
 
-### Required for Layer A LOCKED:
-1. **Honest Layer D**: Use mechanism-derived sector signs from Layer A's PASS
-   cells (Health Care +1 long, Financials +1 short, etc.). Pre-register signs
-   from Day 4 results, then test out-of-sample. Expected Δ Sharpe ~0.3-0.6
-   (mechanism is real, just need lookahead-free wrapper).
-2. **Gate K recovery**: Add 2-2026 events as more accumulate; sub-period ratio
-   should improve. Or split differently (rolling 5y windows).
-3. **market_beta_to_VIX**: Add ΔVIX as factor in residualization → completes
-   F6 4-of-4.
+We measured **16 academically-standard adaptive methods** plus mechanism robustness.
+Bottom line: *all* tradability methods FAIL Δ ≥ 0.30; *both* spec Layer A PASS.
 
-### Optional:
-4. **Robust spec parallel report**: 100% sign agreement primary↔robust already
-   audited (Day 2). Robust k=2.0 spec yields 190 events; reproduce Layer A
-   on robust → if 32/66 → 22/66 still PASS, that's robustness confirmation.
-5. **Asymmetry sub-finding**: 107+ vs 153- shocks; report response asymmetry
-   per (positive vs negative shock) explicitly — may be an independent
-   publishable angle (vol-spike risk-off vs vol-fade risk-on).
+### V2 method results — 16 OOS Layer D measurements
+
+| Method | h | gross Sharpe | resid Sharpe | Δ |
+|---|:---:|---:|---:|---:|
+| Walk-forward expanding | 5d | -0.241 | -0.355 | +0.114 |
+| Walk-forward expanding | 21d | -0.176 | -0.174 | -0.002 |
+| Split-50/50 chronological | 5d | -0.053 | -0.348 | +0.295 |
+| Split-50/50 chronological | 21d | -0.499 | -0.509 | +0.010 |
+| Macro-conditional (VIX tercile) | 5d | -0.204 | -0.402 | +0.198 |
+| Macro-conditional (VIX tercile) | 21d | -0.019 | -0.011 | -0.008 |
+| Macro-conditional (VIX>20 binary) | 5d | -0.619 | -0.852 | +0.233 |
+| **Markov 2-state HMM (log-VIX)** | **21d** | **+0.329** | **+0.346** | -0.017 |
+| Markov 2-state HMM | 5d | -0.355 | -0.627 | +0.272 |
+| EMA-decay (1y half-life) | 5d | +0.034 | -0.111 | +0.145 |
+| EMA-decay (2y half-life) | 5d | -0.433 | -0.549 | +0.116 |
+| ΔVIX residualization (FF5+Mom+ΔVIX) | 5d | -0.385 | — | — |
+| ΔVIX residualization | 21d | -0.179 | — | — |
+| Static signs from Layer A 32 PASS cells | 5d | -0.196 | -0.288 | +0.092 |
+| Static signs from Layer A 32 PASS cells | 21d | +0.086 | +0.075 | +0.011 |
+| **Honest shift=6 (forward_horizon+1)** | 5d | +0.668 | +0.514 | +0.154 |
+
+**No method passes Δ ≥ 0.30 phase 1 trigger.** Best raw gross OOS = HMM 21d at +0.329, but Gate K reveals sub-period split: 2008-2019 +0.310 / **2020-2026 -0.842** (sign reversal).
+
+### Gate K on HMM 21d (most-promising V2 method)
+
+| Period | n_events | gross Sharpe | resid Sharpe |
+|---|---:|---:|---:|
+| 2008-2019 | 167 | +0.310 | +0.282 |
+| 2020-2026 | 77 | **-0.842** | -0.111 |
+
+Sub-period ratio = 0.368 < 0.5; sign agreement FALSE. **Gate K FAIL**. Even
+the best V2 method has cross-period regime breakdown.
+
+### Mechanism robustness — strongly CONFIRMED
+
+| Spec | n_events | Layer A PASS cells / 66 |
+|---|---:|---:|
+| Primary (VIX3M − VIX, k=1.75) | 244 | **32 / 66** |
+| Robust PC1 of {VIX9D,VIX,VIX3M,VIX6M}, k=2.0 | 183 | **39 / 66** |
+
+Robust spec **strengthens** Layer A (39 > 32). 6번째 frozen escape lever #4
+(robust spec parallel reporting) cleanly confirmed. Mechanism is *not*
+spec-conditional or sample-specific.
+
+### Sub-period interpretation (2008-2019 vs 2020-2026 sign reversal)
+
+The sub-period failure is itself a *publishable finding*. Possible drivers:
+1. **2018 GICS reclassification**: Real Estate carved out (sector 60 added);
+   Comm Services scope changed (Meta, Alphabet moved). Sector identities pre-2018
+   ≠ post-2018, breaking persistence.
+2. **2020 COVID-induced regime shift**: defensive sectors (HC) faced unique
+   vol structure during pandemic; cyclicals (Financials) had Fed-driven recovery.
+3. **2022-2024 rate-hike regime**: vol curve flattened more often than steepened,
+   inverting sign distribution.
+4. **Sample size**: 2020-2026 only 77 events (~30% of total) — n may be
+   insufficient for stable Sharpe estimation.
+
+Any of these is a valid V3 research direction.
+
+## 6. V3 recovery roadmap (out of V1 14d cap)
+
+Based on V2 exhaustive testing, the recovery path needs deeper structural changes:
+
+1. **3-state Markov regime switching** (calm / normal / crisis) — current 2-state breaks at COVID
+2. **Pre-2018 / post-2018 GICS reclassification split** as sub-period boundary
+3. **Multi-signal ensemble**: VIX TS slope + curvature + level + variance risk premium → composite
+4. **Cross-asset extension**: ES/NQ/VX futures or sector ETFs (XLF/XLK/XLV) — broader than R3000
+5. **Bayesian regime model** with time-varying transitions
+6. **Sample augmentation**: extend to 1990-2008 using primary slope only (no PC1)
+
+### Original V2 plan — measured and resolved
+1. ~~Honest Layer D with pre-registered signs~~ → static signs h=21d Δ = +0.011 FAIL
+2. ~~Gate K via more events~~ → sub-period sign reversal, structural not sample-size
+3. ~~market_beta_to_VIX residualization~~ → ΔVIX-augmented Sharpe -0.385/-0.179, no improvement
+4. ~~Robust spec parallel~~ → CONFIRMED (39/66, even stronger than primary)
+5. ~~Asymmetry sub-finding~~ → captured in static signs analysis (HC + on +1, Energy + on -1)
 
 ## 6. Portfolio context
 
